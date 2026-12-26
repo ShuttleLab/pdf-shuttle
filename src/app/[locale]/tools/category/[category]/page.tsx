@@ -1,8 +1,19 @@
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { locales, type Locale } from '@/lib/i18n/config';
+import { generateBaseMetadata } from '@/lib/seo';
+import { siteConfig } from '@/config/site';
 import { TOOL_CATEGORIES, type ToolCategory } from '@/types/tool';
 import CategoryPageClient from './CategoryPageClient';
 import { notFound } from 'next/navigation';
+
+const CATEGORY_TRANSLATION_KEYS: Record<ToolCategory, string> = {
+    'edit-annotate': 'editAnnotate',
+    'convert-to-pdf': 'convertToPdf',
+    'convert-from-pdf': 'convertFromPdf',
+    'organize-manage': 'organizeManage',
+    'optimize-repair': 'optimizeRepair',
+    'secure-pdf': 'securePdf',
+};
 
 export function generateStaticParams() {
     return locales.flatMap((locale) =>
@@ -14,17 +25,25 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; category: string }> }) {
-    const { category } = await params;
+    const { locale: localeParam, category } = await params;
+    const locale = locales.includes(localeParam as Locale) ? (localeParam as Locale) : 'en';
+    const validCategory = TOOL_CATEGORIES.includes(category as ToolCategory) ? (category as ToolCategory) : null;
 
-    const formattedCategory = category
-        .split('-')
-        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(' ');
+    if (!validCategory) {
+        return { title: siteConfig.name };
+    }
 
-    return {
-        title: `${formattedCategory} Tools - PDF Shuttle`,
-        description: `Free online ${formattedCategory} tools. Secure, fast, and easy to use.`,
-    };
+    const t = await getTranslations({ locale, namespace: 'home' });
+    const categoryKey = CATEGORY_TRANSLATION_KEYS[validCategory];
+    const categoryName = t(`categories.${categoryKey}`);
+    const categoryDescription = t(`categoriesDescription.${categoryKey}`);
+
+    return generateBaseMetadata({
+        locale,
+        path: `/tools/category/${category}`,
+        title: `${categoryName} - ${siteConfig.name}`,
+        description: categoryDescription,
+    });
 }
 
 export default async function CategoryPage({ params }: { params: Promise<{ locale: string; category: string }> }) {

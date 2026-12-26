@@ -265,7 +265,7 @@ export default function ContactPageClient({ locale }: ContactPageClientProps) {
               <p className="text-[hsl(var(--color-muted-foreground))] mb-6">
                 {t('faq.description', { brand: tCommon('brand') })}
               </p>
-              <Link href={`/${locale}/faq`}>
+              <Link href={`/${locale}/faq/`}>
                 <Button variant="outline">
                   {t('faq.button')}
                 </Button>

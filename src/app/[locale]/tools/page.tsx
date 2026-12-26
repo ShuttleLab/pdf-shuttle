@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { locales, type Locale } from '@/lib/i18n/config';
 import { generateToolsListMetadata } from '@/lib/seo';
@@ -28,16 +27,6 @@ interface ToolsPageProps {
   params: Promise<{ locale: string }>;
 }
 
-function ToolsPageFallback() {
-  return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="animate-pulse text-[hsl(var(--color-muted-foreground))]">
-        Loading...
-      </div>
-    </div>
-  );
-}
-
 export default async function ToolsPage({ params }: ToolsPageProps) {
   const { locale } = await params;
 
@@ -59,11 +48,9 @@ export default async function ToolsPage({ params }: ToolsPageProps) {
     return acc;
   }, {} as Record<string, { title: string; description: string }>);
 
-  // Note: searchParams are handled client-side in ToolsPageClient
-  // because static export doesn't support server-side searchParams
+  // Note: searchParams are read client-side after mount in ToolsPageClient
+  // (static export prerenders the full catalogue without a Suspense fallback).
   return (
-    <Suspense fallback={<ToolsPageFallback />}>
-      <ToolsPageClient locale={locale as Locale} localizedToolContent={localizedToolContent} />
-    </Suspense>
+    <ToolsPageClient locale={locale as Locale} localizedToolContent={localizedToolContent} />
   );
 }

@@ -41,11 +41,11 @@ export const Footer: React.FC<FooterProps> = ({ locale }) => {
   const currentYear = new Date().getFullYear();
 
   const navLinks = [
-    { href: `/${locale}/about`, label: t('navigation.about') },
-    { href: `/${locale}/faq`, label: t('navigation.faq') },
-    { href: `/${locale}/privacy`, label: t('navigation.privacy') },
-    { href: `/${locale}/terms`, label: t('navigation.terms') || 'Terms' },
-    { href: `/${locale}/contact`, label: t('navigation.contact') },
+    { href: `/${locale}/about/`, label: t('navigation.about') },
+    { href: `/${locale}/faq/`, label: t('navigation.faq') },
+    { href: `/${locale}/privacy/`, label: t('navigation.privacy') },
+    { href: `/${locale}/terms/`, label: t('navigation.terms') || 'Terms' },
+    { href: `/${locale}/contact/`, label: t('navigation.contact') },
   ];
 
   return (

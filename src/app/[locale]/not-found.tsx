@@ -46,7 +46,7 @@ export default async function NotFound({ params }: NotFoundProps) {
         </p>
 
         <Link
-          href={`/${locale}`}
+          href={`/${locale}/`}
           className="inline-block px-6 py-2.5 bg-[hsl(var(--color-foreground))] text-[hsl(var(--color-background))] rounded-md hover:opacity-90 transition-opacity"
         >
           {t('cta')}
@@ -65,7 +65,7 @@ export default async function NotFound({ params }: NotFoundProps) {
                   </span>
                 )}
                 <Link
-                  href={`/${locale}/tools/${tool.slug}`}
+                  href={`/${locale}/tools/${tool.slug}/`}
                   className="text-[hsl(var(--color-muted-foreground))] hover:text-[hsl(var(--color-primary))] transition-colors"
                 >
                   {t(`tools.${tool.key}`)}

@@ -37,7 +37,7 @@ export default function WorkflowPageClient({ locale }: WorkflowPageClientProps) 
                 {/* Left: Logo and Title */}
                 <div className="flex items-center gap-3">
                     <Link
-                        href={`/${locale}`}
+                        href={`/${locale}/`}
                         className="flex items-center gap-2 text-[hsl(var(--color-foreground))] hover:text-[hsl(var(--color-primary))] transition-colors"
                     >
                         <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[hsl(var(--color-primary))] to-[hsl(var(--color-accent))] shadow-sm">
@@ -70,28 +70,28 @@ export default function WorkflowPageClient({ locale }: WorkflowPageClientProps) 
                 {/* Right: Navigation Links */}
                 <nav className="flex items-center gap-1">
                     <Link
-                        href={`/${locale}`}
+                        href={`/${locale}/`}
                         className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-[hsl(var(--color-muted-foreground))] hover:text-[hsl(var(--color-foreground))] hover:bg-[hsl(var(--color-muted))] rounded-md transition-colors"
                     >
                         <Home className="w-3.5 h-3.5" />
                         <span className="hidden md:inline">{t('navigation.home')}</span>
                     </Link>
                     <Link
-                        href={`/${locale}/tools`}
+                        href={`/${locale}/tools/`}
                         className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-[hsl(var(--color-muted-foreground))] hover:text-[hsl(var(--color-foreground))] hover:bg-[hsl(var(--color-muted))] rounded-md transition-colors"
                     >
                         <Wrench className="w-3.5 h-3.5" />
                         <span className="hidden md:inline">{t('navigation.tools')}</span>
                     </Link>
                     <Link
-                        href={`/${locale}/about`}
+                        href={`/${locale}/about/`}
                         className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-[hsl(var(--color-muted-foreground))] hover:text-[hsl(var(--color-foreground))] hover:bg-[hsl(var(--color-muted))] rounded-md transition-colors"
                     >
                         <FileText className="w-3.5 h-3.5" />
                         <span className="hidden md:inline">{t('navigation.about')}</span>
                     </Link>
                     <Link
-                        href={`/${locale}/faq`}
+                        href={`/${locale}/faq/`}
                         className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-[hsl(var(--color-muted-foreground))] hover:text-[hsl(var(--color-foreground))] hover:bg-[hsl(var(--color-muted))] rounded-md transition-colors"
                     >
                         <HelpCircle className="w-3.5 h-3.5" />
