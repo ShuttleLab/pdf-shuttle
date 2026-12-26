@@ -1233,6 +1233,31 @@ export function toolExists(id: string): boolean {
 }
 
 /**
+ * Core tool slugs that are allowed to be indexed and included in the sitemap.
+ * The remaining tools stay usable and linked for visitors, but are noindex
+ * until they get localized, long-form landing content comparable to the core
+ * set. This keeps the public index focused on pages with real search value.
+ */
+export const CORE_TOOL_SLUGS = new Set([
+  'merge-pdf',
+  'split-pdf',
+  'compress-pdf',
+  'edit-pdf',
+  'pdf-to-docx',
+  'pdf-to-jpg',
+  'jpg-to-pdf',
+  'ocr-pdf',
+  'sign-pdf',
+  'encrypt-pdf',
+  'extract-pages',
+  'pdf-to-excel',
+]);
+
+export function isCoreToolSlug(slug: string): boolean {
+  return CORE_TOOL_SLUGS.has(slug);
+}
+
+/**
  * Popular tool IDs - curated list of commonly used tools
  * These tools remain in their original categories
  */

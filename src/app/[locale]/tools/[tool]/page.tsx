@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
-import { getToolById, getAllTools } from '@/config/tools';
+import { getToolById, getAllTools, isCoreToolSlug } from '@/config/tools';
 import { getToolContent, type Locale } from '@/config/tool-content';
 import { ToolPage } from '@/components/tools/ToolPage';
 import { MergePDFTool } from '@/components/tools/merge';
@@ -145,12 +145,27 @@ export async function generateMetadata({ params }: ToolPageParams): Promise<Meta
     };
   }
 
-  return generateToolMetadata({
+  const metadata = generateToolMetadata({
     tool,
     content,
     locale,
     path: `/tools/${toolSlug}`,
   });
+
+  // Only the curated core tools have localized long-form landing content.
+  // Keep the remaining tools usable and linked for visitors, but out of the
+  // index until they receive equivalent search-oriented content.
+  if (!isCoreToolSlug(tool.slug)) {
+    return {
+      ...metadata,
+      robots: {
+        index: false,
+        follow: true,
+      },
+    };
+  }
+
+  return metadata;
 }
 
 /**
